@@ -1,0 +1,41 @@
+{
+  "a_l": 5,
+  "a_r": 6,
+  "W": 11,
+  "padded_length": 23,
+  "noiseless_cases_verified": 2028,
+  "single_X_error_cases_verified": 1728,
+  "sufficient_event_probabilities": [
+    {
+      "p": 0.0,
+      "P_core_F3": 1.0,
+      "P_padded_F3": 1.0,
+      "P_padded_F13": 1.0
+    },
+    {
+      "p": 0.005,
+      "P_core_F3": 0.994371,
+      "P_padded_F3": 0.9793,
+      "P_padded_F13": 0.994102
+    },
+    {
+      "p": 0.01,
+      "P_core_F3": 0.97841,
+      "P_padded_F3": 0.924696,
+      "P_padded_F13": 0.977989
+    },
+    {
+      "p": 0.02,
+      "P_core_F3": 0.921306,
+      "P_padded_F3": 0.756942,
+      "P_padded_F13": 0.923286
+    },
+    {
+      "p": 0.05,
+      "P_core_F3": 0.646264,
+      "P_padded_F3": 0.265074,
+      "P_padded_F13": 0.67942
+    }
+  ],
+  "runtime_sec": 0.071
+}

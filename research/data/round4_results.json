@@ -1,0 +1,169 @@
+{
+  "affine_markers": {
+    "cardinality_A": 729,
+    "zero_excluded": true,
+    "zero_coordinate_markers_in_A": 78,
+    "total_joint_labels_verified": 9477,
+    "all_decoded_uniquely": true,
+    "d_block_A": 2,
+    "d_trans_A_predicted": 6,
+    "d_block_A_witness": [
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          2
+        ]
+      ]
+    ],
+    "d_block_J": 1,
+    "d_trans_J_predicted": 3,
+    "d_block_J_witness": [
+      [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    ],
+    "runtime_sec": 0.1004
+  },
+  "f13_n12_benchmark": {
+    "q": 13,
+    "n": 12,
+    "beta": 2,
+    "modes": {
+      "G_X": [
+        0,
+        1,
+        2
+      ],
+      "G_Z": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "C_x": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "C_z": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "S_X": [
+        1,
+        2
+      ],
+      "S_Z": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "V_eff": [
+        7,
+        8,
+        9
+      ]
+    },
+    "dimensions": {
+      "s_X": 2,
+      "s_Z": 5,
+      "r": 1,
+      "K": 4,
+      "m_eff": 3
+    },
+    "effective_periods": [
+      3,
+      4,
+      12
+    ],
+    "e_eff": 12,
+    "full_period_elements": 2172,
+    "O_max": 181,
+    "M_13": 2,
+    "generators": {
+      "g_Cx": "8 + 7x + 12x^2 + 7x^3 + 2x^4 + 2x^5 + x^6",
+      "g_Cz": "5 + x + 6x^2 + x^3",
+      "g_Dx": "5 + x + 6x^2 + x^3"
+    },
+    "dressed_distance_lower_bound": {
+      "d_X_dress_ge_3": true,
+      "d_X_low_wt_witness": null,
+      "d_Z_dress_ge_3": true,
+      "d_Z_low_wt_witness": null
+    },
+    "runtime_sec": 0.0019
+  }
+}
