@@ -1,0 +1,124 @@
+{
+  "wp5_pauli_sim": {
+    "N": 39,
+    "n_per_component": 13,
+    "trials": 2000,
+    "pauli_channel_results": [
+      {
+        "p_X_per_qudit": 0.0,
+        "mc_success_t0": 1.0,
+        "exact_success_t0": 1.0,
+        "mc_success_t1": 1.0,
+        "exact_success_t1": 1.0
+      },
+      {
+        "p_X_per_qudit": 0.005,
+        "mc_success_t0": 0.8295,
+        "exact_success_t0": 0.8224,
+        "mc_success_t1": 0.991,
+        "exact_success_t1": 0.9944
+      },
+      {
+        "p_X_per_qudit": 0.01,
+        "mc_success_t0": 0.676,
+        "exact_success_t0": 0.6757,
+        "mc_success_t1": 0.977,
+        "exact_success_t1": 0.9784
+      },
+      {
+        "p_X_per_qudit": 0.02,
+        "mc_success_t0": 0.4415,
+        "exact_success_t0": 0.4548,
+        "mc_success_t1": 0.92,
+        "exact_success_t1": 0.9213
+      },
+      {
+        "p_X_per_qudit": 0.05,
+        "mc_success_t0": 0.131,
+        "exact_success_t0": 0.1353,
+        "mc_success_t1": 0.623,
+        "exact_success_t1": 0.6463
+      }
+    ]
+  },
+  "wp6_comparison": [
+    {
+      "construction": "Single-branch F_3, n=13 (baseline)",
+      "N_unpadded": 13,
+      "N_padded_W12": 25,
+      "K": 1,
+      "M": 0,
+      "r": 0,
+      "d": 3,
+      "window": 12,
+      "quantum_rate_padded": 0.04,
+      "classical_rate_padded": 0.0
+    },
+    {
+      "construction": "3-branch ring R, n=13 (baseline M_y)",
+      "N_unpadded": 39,
+      "N_padded_W12": 75,
+      "K": 3,
+      "M": 4,
+      "r": 0,
+      "d": 3,
+      "window": 12,
+      "quantum_rate_padded": 0.04,
+      "classical_rate_padded": 0.0533
+    },
+    {
+      "construction": "3-branch ring R, n=13 (WP4 orbit-optimal)",
+      "N_unpadded": 39,
+      "N_padded_W12": 75,
+      "K": 3,
+      "M": 6,
+      "r": 0,
+      "d": 3,
+      "window": 12,
+      "quantum_rate_padded": 0.04,
+      "classical_rate_padded": 0.08
+    },
+    {
+      "construction": "3-branch ring R, n=13 (WP7 subsystem)",
+      "N_unpadded": 39,
+      "N_padded_W12": 75,
+      "K": 3,
+      "M": 9,
+      "r": 9,
+      "d": null,
+      "window": 12,
+      "quantum_rate_padded": 0.04,
+      "classical_rate_padded": 0.12
+    }
+  ],
+  "wp7_subsystem": {
+    "q": 3,
+    "n_component": 13,
+    "N_ring": 39,
+    "g_Cx": "1 + 2x + x^2 + 2x^3 + 2x^4 + 2x^5 + x^6",
+    "g_Cz": "1 + x + x^4 + x^6",
+    "g_Dx": "2 + x^2 + x^3",
+    "f_sync": "2 + x + x^2 + x^3",
+    "e_sync": 13,
+    "sync_window": 12,
+    "per_component": {
+      "k_x": 7,
+      "k_z": 7,
+      "r_x": 10,
+      "r_z": 10,
+      "dim_SX": 3,
+      "dim_SZ": 3,
+      "K": 4,
+      "M": 3,
+      "r_gauge": 3
+    },
+    "ring_3_component": {
+      "N": 39,
+      "K": 12,
+      "M": 9,
+      "r_gauge": 9,
+      "sync_window": 12
+    },
+    "verified_nontrivial_subsystem": true
+  }
+}

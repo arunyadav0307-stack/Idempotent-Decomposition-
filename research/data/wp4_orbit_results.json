@@ -1,0 +1,186 @@
+{
+  "flagship_f3_n13": {
+    "q": 3,
+    "n": 13,
+    "f": "2 + 2x + x^3",
+    "V_size": 19683,
+    "e_R": 13,
+    "full_window": 12,
+    "orbit_size_distribution": {
+      "1": 1,
+      "13": 1514
+    },
+    "O_max_mobius": 1514,
+    "O_max_direct": 1514,
+    "baseline_M_at_full_window": 4,
+    "orbit_optimal_M_at_full_window": 6,
+    "num_selected_messages": 729,
+    "total_distinct_syndromes_verified": 9477,
+    "sample_representatives_first_5": [
+      [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    ],
+    "runtime_sec": 0.3345
+  },
+  "additional_examples": [
+    {
+      "q": 5,
+      "n": 8,
+      "fs": [
+        "2 + x^2"
+      ],
+      "e_R": 8,
+      "V_size": 25,
+      "O_max_mobius": 3,
+      "floor_log_q_O_max": 0,
+      "direct_verified": true
+    },
+    {
+      "q": 5,
+      "n": 8,
+      "fs": [
+        "2 + x^2",
+        "3 + x"
+      ],
+      "e_R": 8,
+      "V_size": 125,
+      "O_max_mobius": 15,
+      "floor_log_q_O_max": 1,
+      "direct_verified": true
+    },
+    {
+      "q": 7,
+      "n": 6,
+      "fs": [
+        "4 + x",
+        "5 + x"
+      ],
+      "e_R": 6,
+      "V_size": 49,
+      "O_max_mobius": 7,
+      "floor_log_q_O_max": 1,
+      "direct_verified": true
+    },
+    {
+      "q": 11,
+      "n": 5,
+      "fs": [
+        "7 + x",
+        "7 + x"
+      ],
+      "e_R": 5,
+      "V_size": 121,
+      "O_max_mobius": 24,
+      "floor_log_q_O_max": 1,
+      "direct_verified": true
+    },
+    {
+      "q": 3,
+      "n": 13,
+      "fs": [
+        "2 + 2x + x^3"
+      ],
+      "e_R": 13,
+      "V_size": 27,
+      "O_max_mobius": 2,
+      "floor_log_q_O_max": 0,
+      "direct_verified": true
+    },
+    {
+      "q": 3,
+      "n": 13,
+      "fs": [
+        "2 + 2x + x^3",
+        "2 + 2x + x^3"
+      ],
+      "e_R": 13,
+      "V_size": 729,
+      "O_max_mobius": 56,
+      "floor_log_q_O_max": 3,
+      "direct_verified": true
+    }
+  ]
+}
