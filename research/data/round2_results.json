@@ -1,0 +1,351 @@
+{
+  "wp7c_distances": {
+    "q": 3,
+    "n": 13,
+    "g_Cx": "1 + 2x + x^2 + 2x^3 + 2x^4 + 2x^5 + x^6",
+    "g_Cz": "1 + x + x^4 + x^6",
+    "g_Dx": "2 + x^2 + x^3",
+    "g_Cx_perp": "2 + 2x + x^2 + 2x^3 + x^6 + x^7",
+    "g_Cz_perp": "2 + x^2 + 2x^4 + x^5 + 2x^6 + x^7",
+    "g_Dx_perp": "1 + 2x + x^2 + 2x^4 + 2x^5 + x^6 + x^7 + x^8 + x^10",
+    "g_Hx_Cx_plus_Cz_perp": "2 + x^2 + x^3",
+    "m_eff_unfixed": 0,
+    "codewords_enumerated_Dx": 59049,
+    "Dx_weight_dist_low": {
+      "0": 1,
+      "3": 104,
+      "4": 468,
+      "5": 1404,
+      "6": 4056
+    },
+    "distances": {
+      "d_Dx_min": {
+        "min_wt": 3,
+        "witness": [
+          2,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "count": 104
+      },
+      "d_Cx_min": {
+        "min_wt": 4,
+        "witness": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "count": 26
+      },
+      "d_X_dress_Dx_minus_Cz_perp": {
+        "min_wt": 3,
+        "witness": [
+          2,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "count": 104
+      },
+      "d_Z_dress_Cz_minus_Cx_perp": {
+        "min_wt": 4,
+        "witness": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "count": 26
+      },
+      "d_X_fixed_Cx_minus_Dx_perp": {
+        "min_wt": 4,
+        "witness": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "count": 26
+      },
+      "d_Z_fixed_Dx_minus_Cx_perp": {
+        "min_wt": 3,
+        "witness": [
+          2,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "count": 104
+      },
+      "d_Cz_minus_Dx_perp": {
+        "min_wt": 4,
+        "witness": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "count": 26
+      }
+    },
+    "runtime_sec": 1.9764
+  },
+  "wp5b_prob_validation": {
+    "label": "Analytical bounded-weight event probability validation (NOT end-to-end decoder)",
+    "seed": 2026122102,
+    "N": 39,
+    "n_per_component": 13,
+    "trials_per_p": 100000,
+    "results": [
+      {
+        "p_X_component": 0.0,
+        "trials": 100000,
+        "succ_t0": 100000,
+        "emp_t0": 1.0,
+        "exact_t0": 1.0,
+        "abs_err_t0": 0.0,
+        "ci95_t0": [
+          0.99996,
+          1.0
+        ],
+        "succ_t1": 100000,
+        "emp_t1": 1.0,
+        "exact_t1": 1.0,
+        "abs_err_t1": 0.0,
+        "ci95_t1": [
+          0.99996,
+          1.0
+        ]
+      },
+      {
+        "p_X_component": 0.005,
+        "trials": 100000,
+        "succ_t0": 82320,
+        "emp_t0": 0.8232,
+        "exact_t0": 0.82243,
+        "abs_err_t0": 0.00077,
+        "ci95_t0": [
+          0.82082,
+          0.82555
+        ],
+        "succ_t1": 99453,
+        "emp_t1": 0.99453,
+        "exact_t1": 0.99437,
+        "abs_err_t1": 0.00016,
+        "ci95_t1": [
+          0.99405,
+          0.99497
+        ]
+      },
+      {
+        "p_X_component": 0.01,
+        "trials": 100000,
+        "succ_t0": 67825,
+        "emp_t0": 0.67825,
+        "exact_t0": 0.67573,
+        "abs_err_t0": 0.00252,
+        "ci95_t0": [
+          0.67535,
+          0.68114
+        ],
+        "succ_t1": 97865,
+        "emp_t1": 0.97865,
+        "exact_t1": 0.97841,
+        "abs_err_t1": 0.00024,
+        "ci95_t1": [
+          0.97774,
+          0.97953
+        ]
+      },
+      {
+        "p_X_component": 0.02,
+        "trials": 100000,
+        "succ_t0": 45789,
+        "emp_t0": 0.45789,
+        "exact_t0": 0.4548,
+        "abs_err_t0": 0.00309,
+        "ci95_t0": [
+          0.4548,
+          0.46098
+        ],
+        "succ_t1": 92322,
+        "emp_t1": 0.92322,
+        "exact_t1": 0.92131,
+        "abs_err_t1": 0.00191,
+        "ci95_t1": [
+          0.92155,
+          0.92485
+        ]
+      },
+      {
+        "p_X_component": 0.05,
+        "trials": 100000,
+        "succ_t0": 13538,
+        "emp_t0": 0.13538,
+        "exact_t0": 0.13528,
+        "abs_err_t0": 0.0001,
+        "ci95_t0": [
+          0.13327,
+          0.13751
+        ],
+        "succ_t1": 64851,
+        "emp_t1": 0.64851,
+        "exact_t1": 0.64626,
+        "abs_err_t1": 0.00225,
+        "ci95_t1": [
+          0.64555,
+          0.65146
+        ]
+      }
+    ],
+    "runtime_sec": 0.9119
+  },
+  "wp8_search": {
+    "search_ranges": {
+      "3": [
+        7,
+        8,
+        13
+      ],
+      "5": [
+        6,
+        8,
+        12
+      ],
+      "7": [
+        6,
+        9,
+        15
+      ]
+    },
+    "triples_tested": 116,
+    "found_examples": [
+      {
+        "q": 3,
+        "n": 8,
+        "g_Cx": "2 + x^2",
+        "g_Cz": "2 + x",
+        "g_Dx": "1",
+        "f_eff": "1 + x",
+        "e_eff": 2,
+        "K": 6,
+        "r": 1,
+        "m_eff": 1,
+        "dim_SX": 0,
+        "dim_SZ": 1,
+        "single_component_orbits": 1
+      },
+      {
+        "q": 3,
+        "n": 13,
+        "g_Cx": "1 + 2x + 2x^2 + x^4",
+        "g_Cz": "2 + x",
+        "g_Dx": "1",
+        "f_eff": "2 + x^2 + x^3",
+        "e_eff": 13,
+        "K": 9,
+        "r": 1,
+        "m_eff": 3,
+        "dim_SX": 0,
+        "dim_SZ": 3,
+        "single_component_orbits": 2
+      },
+      {
+        "q": 5,
+        "n": 6,
+        "g_Cx": "4 + x^2",
+        "g_Cz": "4 + x",
+        "g_Dx": "1",
+        "f_eff": "1 + x",
+        "e_eff": 2,
+        "K": 4,
+        "r": 1,
+        "m_eff": 1,
+        "dim_SX": 0,
+        "dim_SZ": 1,
+        "single_component_orbits": 2
+      },
+      {
+        "q": 7,
+        "n": 9,
+        "g_Cx": "1 + x + x^2",
+        "g_Cz": "3 + x",
+        "g_Dx": "1",
+        "f_eff": "3 + x",
+        "e_eff": 3,
+        "K": 7,
+        "r": 1,
+        "m_eff": 1,
+        "dim_SX": 0,
+        "dim_SZ": 1,
+        "single_component_orbits": 2
+      }
+    ],
+    "runtime_sec": 0.0155
+  }
+}
