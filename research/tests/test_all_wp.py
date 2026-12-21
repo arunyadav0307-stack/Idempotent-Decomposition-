@@ -69,15 +69,19 @@ class TestProvenIdentities(unittest.TestCase):
             if ex["direct_verified"] is not None:
                 self.assertTrue(ex["direct_verified"])
 
-    def test_wp7_nontrivial_subsystem_dimensions(self):
+    def test_wp7_gauge_marker_collision_and_recalculated_params(self):
         res = wp7_verify_nontrivial_subsystem()
-        self.assertTrue(res["verified_nontrivial_subsystem"])
-        pc = res["per_component"]
+        # Refute simultaneous M>0, r>0: D_x == C_x + C_z^perp
+        self.assertTrue(res["Dx_equals_Cx_plus_Cz_perp"])
+        self.assertFalse(res["simultaneous_M_and_r_positive_valid"])
+        pc = res["per_component_raw_dimensions"]
         self.assertEqual(pc["dim_SX"] + pc["dim_SZ"] + pc["r_gauge"] + pc["K"], 13)
-        self.assertGreater(pc["K"], 0)
-        self.assertGreater(pc["M"], 0)
-        self.assertGreater(pc["r_gauge"], 0)
-        self.assertEqual(res["sync_window"], 12)
+        # Gauge-fixed mode: r=0, M=9, window=12
+        gf = res["ring_gauge_fixed_mode"]
+        self.assertEqual((gf["N"], gf["K"], gf["M"], gf["r_gauge"], gf["sync_window"]), (39, 12, 9, 0, 12))
+        # Unfixed-gauge mode: M=0, r=9, no D_x/C_x window
+        uf = res["ring_unfixed_gauge_mode"]
+        self.assertEqual((uf["N"], uf["K"], uf["M"], uf["r_gauge"], uf["sync_window"]), (39, 12, 0, 9, None))
 
 
 if __name__ == "__main__":

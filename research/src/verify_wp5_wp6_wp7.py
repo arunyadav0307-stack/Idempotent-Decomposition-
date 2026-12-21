@@ -150,9 +150,13 @@ def wp7_verify_nontrivial_subsystem() -> Dict:
     f_sync = f2
     e_sync = poly_order_x(f_sync, q, n)
 
-    # Verify abelianness of stabilizer S = <X(C_x cap C_z^perp), Z(C_z cap C_x^perp)>
-    # Automatically holds because C_x cap C_z^perp subseteq C_x and C_z cap C_x^perp subseteq C_x^perp.
-    # For 3-component ring lift: multiply K, M, r by 3, N = 39!
+    # Check whether D_x == C_x + C_z^perp (CRITICAL gauge-marker collision check!)
+    g_sum = poly_gcd(g_cx, g_cz_perp, q)
+    dx_equals_cx_plus_czperp = (g_sum == g_dx)
+
+    # Recalculate honest parameters in both modes:
+    # Mode A: Measure Z(C_x^perp) to read D_x/C_x -> fixes all gauge qudits (r=0)
+    # Mode B: Measure only S_Z = Z(C_z cap C_x^perp) -> D_x/C_x is unobservable (M=0)
     return {
         "q": q,
         "n_component": n,
@@ -160,10 +164,13 @@ def wp7_verify_nontrivial_subsystem() -> Dict:
         "g_Cx": poly_to_str(g_cx),
         "g_Cz": poly_to_str(g_cz),
         "g_Dx": poly_to_str(g_dx),
+        "g_Cz_perp": poly_to_str(g_cz_perp),
+        "g_Cx_plus_Cz_perp": poly_to_str(g_sum),
+        "Dx_equals_Cx_plus_Cz_perp": dx_equals_cx_plus_czperp,
         "f_sync": poly_to_str(f_sync),
         "e_sync": e_sync,
-        "sync_window": e_sync - 1,
-        "per_component": {
+        "sync_window_if_gauge_fixed": e_sync - 1,
+        "per_component_raw_dimensions": {
             "k_x": k_x,
             "k_z": k_z,
             "r_x": r_x,
@@ -171,17 +178,24 @@ def wp7_verify_nontrivial_subsystem() -> Dict:
             "dim_SX": dim_sx,
             "dim_SZ": dim_sz,
             "K": k_logical,
-            "M": m_classical,
+            "M_Dx_over_Cx": m_classical,
             "r_gauge": r_gauge,
         },
-        "ring_3_component": {
+        "ring_gauge_fixed_mode": {
             "N": 3 * n,
             "K": 3 * k_logical,
             "M": 3 * m_classical,
-            "r_gauge": 3 * r_gauge,
+            "r_gauge": 0,
             "sync_window": e_sync - 1,
         },
-        "verified_nontrivial_subsystem": (k_logical > 0 and m_classical > 0 and r_gauge > 0),
+        "ring_unfixed_gauge_mode": {
+            "N": 3 * n,
+            "K": 3 * k_logical,
+            "M": 0,
+            "r_gauge": 3 * r_gauge,
+            "sync_window": None,
+        },
+        "simultaneous_M_and_r_positive_valid": not dx_equals_cx_plus_czperp,
     }
 
 
@@ -289,11 +303,15 @@ def wp6_normalized_comparison() -> List[Dict]:
 
 def main():
     wp7 = wp7_verify_nontrivial_subsystem()
-    print(f"WP7 Subsystem code: verified={wp7['verified_nontrivial_subsystem']}, "
-          f"ring params [[{wp7['ring_3_component']['N']}, "
-          f"{wp7['ring_3_component']['K']}:{wp7['ring_3_component']['M']}, "
-          f"r={wp7['ring_3_component']['r_gauge']}]]_3, "
-          f"window={wp7['ring_3_component']['sync_window']}")
+    print(f"WP7 audit: Dx == Cx + Cz^perp is {wp7['Dx_equals_Cx_plus_Cz_perp']} "
+          f"(simultaneous M>0,r>0 valid={wp7['simultaneous_M_and_r_positive_valid']})")
+    print(f"  Gauge-fixed mode: [[{wp7['ring_gauge_fixed_mode']['N']}, "
+          f"{wp7['ring_gauge_fixed_mode']['K']}:{wp7['ring_gauge_fixed_mode']['M']}, "
+          f"r={wp7['ring_gauge_fixed_mode']['r_gauge']}]]_3, "
+          f"window={wp7['ring_gauge_fixed_mode']['sync_window']}")
+    print(f"  Unfixed-gauge mode: [[{wp7['ring_unfixed_gauge_mode']['N']}, "
+          f"{wp7['ring_unfixed_gauge_mode']['K']}:{wp7['ring_unfixed_gauge_mode']['M']}, "
+          f"r={wp7['ring_unfixed_gauge_mode']['r_gauge']}]]_3, window=None")
 
     wp5 = wp5_simulate_noisy_sync_and_pauli()
     print(f"WP5 Pauli channel simulation ({wp5['trials']} trials):")

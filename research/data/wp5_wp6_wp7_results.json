@@ -98,10 +98,13 @@
     "g_Cx": "1 + 2x + x^2 + 2x^3 + 2x^4 + 2x^5 + x^6",
     "g_Cz": "1 + x + x^4 + x^6",
     "g_Dx": "2 + x^2 + x^3",
+    "g_Cz_perp": "2 + x^2 + 2x^4 + x^5 + 2x^6 + x^7",
+    "g_Cx_plus_Cz_perp": "2 + x^2 + x^3",
+    "Dx_equals_Cx_plus_Cz_perp": true,
     "f_sync": "2 + x + x^2 + x^3",
     "e_sync": 13,
-    "sync_window": 12,
-    "per_component": {
+    "sync_window_if_gauge_fixed": 12,
+    "per_component_raw_dimensions": {
       "k_x": 7,
       "k_z": 7,
       "r_x": 10,
@@ -109,16 +112,23 @@
       "dim_SX": 3,
       "dim_SZ": 3,
       "K": 4,
-      "M": 3,
+      "M_Dx_over_Cx": 3,
       "r_gauge": 3
     },
-    "ring_3_component": {
+    "ring_gauge_fixed_mode": {
       "N": 39,
       "K": 12,
       "M": 9,
-      "r_gauge": 9,
+      "r_gauge": 0,
       "sync_window": 12
     },
-    "verified_nontrivial_subsystem": true
+    "ring_unfixed_gauge_mode": {
+      "N": 39,
+      "K": 12,
+      "M": 0,
+      "r_gauge": 9,
+      "sync_window": null
+    },
+    "simultaneous_M_and_r_positive_valid": false
   }
 }
