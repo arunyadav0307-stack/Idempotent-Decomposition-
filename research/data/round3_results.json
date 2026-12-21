@@ -1,0 +1,556 @@
+{
+  "wp7d_wp7e": {
+    "distances": {
+      "d_Dx": {
+        "min_wt": 3,
+        "count": 104,
+        "witness": [
+          2,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "d_Cx": {
+        "min_wt": 4,
+        "count": 26,
+        "witness": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "d_Cz": {
+        "min_wt": 4,
+        "count": 26,
+        "witness": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "d_X_dress_SZp_minus_GX": {
+        "min_wt": 3,
+        "count": 104,
+        "witness": [
+          2,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "d_Z_dress_SXp_minus_GZ": {
+        "min_wt": 3,
+        "count": 104,
+        "witness": [
+          2,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "d_X_bare_Cx_minus_SX": {
+        "min_wt": 4,
+        "count": 26,
+        "witness": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "d_Z_bare_Cz_minus_SZ": {
+        "min_wt": 4,
+        "count": 26,
+        "witness": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "d_X_fixed_Z_Cx_minus_Dxp": {
+        "min_wt": 4,
+        "count": 26,
+        "witness": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "d_Z_fixed_Z_Dx_minus_Cxp": {
+        "min_wt": 3,
+        "count": 104,
+        "witness": [
+          2,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "d_X_fixed_X_Dx_minus_Czp": {
+        "min_wt": 3,
+        "count": 104,
+        "witness": [
+          2,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "d_Z_fixed_X_Cz_minus_Dxp": {
+        "min_wt": 4,
+        "count": 26,
+        "witness": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "witness_u_check": {
+      "u": [
+        2,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "in_Dx": true,
+      "not_in_Cz_perp": true,
+      "not_in_Cx_perp": true
+    },
+    "wp7e_coset_summary": {
+      "total_cosets": 27,
+      "nonzero_coset_min_wts": [
+        3
+      ],
+      "nonzero_coset_wt3_counts": [
+        4
+      ],
+      "sample_coset_leaders": [
+        {
+          "label": [
+            0,
+            0,
+            0
+          ],
+          "min_wt": 0,
+          "count": 1,
+          "rep": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": [
+            0,
+            0,
+            1
+          ],
+          "min_wt": 3,
+          "count": 4,
+          "rep": [
+            0,
+            0,
+            2,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": [
+            0,
+            0,
+            2
+          ],
+          "min_wt": 3,
+          "count": 4,
+          "rep": [
+            0,
+            0,
+            1,
+            0,
+            2,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": [
+            0,
+            1,
+            0
+          ],
+          "min_wt": 3,
+          "count": 4,
+          "rep": [
+            0,
+            2,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": [
+            0,
+            1,
+            1
+          ],
+          "min_wt": 3,
+          "count": 4,
+          "rep": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            2,
+            2,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": [
+            0,
+            1,
+            2
+          ],
+          "min_wt": 3,
+          "count": 4,
+          "rep": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            2,
+            2,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "runtime_sec": 5.0383
+  },
+  "wp8a_audit": [
+    {
+      "q": 3,
+      "n": 8,
+      "g_Cx": "2 + x^2",
+      "g_Cz": "2 + x",
+      "g_Dx": "1",
+      "K": 6,
+      "r": 1,
+      "s_X": 0,
+      "s_Z": 1,
+      "m_eff": 1,
+      "e_eff": 2,
+      "f_eff": "1 + x",
+      "d_Z_dress_eq_1_forced": true,
+      "O_max_single": 1,
+      "M_complete_qary": 0
+    },
+    {
+      "q": 3,
+      "n": 13,
+      "g_Cx": "1 + 2x + 2x^2 + x^4",
+      "g_Cz": "2 + x",
+      "g_Dx": "1",
+      "K": 9,
+      "r": 1,
+      "s_X": 0,
+      "s_Z": 3,
+      "m_eff": 3,
+      "e_eff": 13,
+      "f_eff": "2 + x^2 + x^3",
+      "d_Z_dress_eq_1_forced": true,
+      "O_max_single": 2,
+      "M_complete_qary": 0
+    },
+    {
+      "q": 5,
+      "n": 6,
+      "g_Cx": "4 + x^2",
+      "g_Cz": "4 + x",
+      "g_Dx": "1",
+      "K": 4,
+      "r": 1,
+      "s_X": 0,
+      "s_Z": 1,
+      "m_eff": 1,
+      "e_eff": 2,
+      "f_eff": "1 + x",
+      "d_Z_dress_eq_1_forced": true,
+      "O_max_single": 2,
+      "M_complete_qary": 0
+    },
+    {
+      "q": 7,
+      "n": 9,
+      "g_Cx": "1 + x + x^2",
+      "g_Cz": "3 + x",
+      "g_Dx": "1",
+      "K": 7,
+      "r": 1,
+      "s_X": 0,
+      "s_Z": 1,
+      "m_eff": 1,
+      "e_eff": 3,
+      "f_eff": "3 + x",
+      "d_Z_dress_eq_1_forced": true,
+      "O_max_single": 2,
+      "M_complete_qary": 0
+    }
+  ],
+  "wp8c_search": {
+    "search_ranges": {
+      "3": [
+        7,
+        8,
+        13,
+        16
+      ],
+      "5": [
+        6,
+        8,
+        12
+      ],
+      "7": [
+        6,
+        9,
+        15
+      ]
+    },
+    "triples_with_sX_sZ_pos_tested": 41472,
+    "with_m_eff_pos": 30288,
+    "sample_candidates_e_gt_1": [
+      {
+        "q": 3,
+        "n": 8,
+        "K": 4,
+        "r": 1,
+        "s_X": 2,
+        "s_Z": 1,
+        "m_eff": 1,
+        "e_eff": 2,
+        "f_eff": "1 + x",
+        "g_Cx": "2 + x^2",
+        "g_Cz": "2 + x + 2x^2 + x^3",
+        "g_Dx": "1"
+      },
+      {
+        "q": 3,
+        "n": 8,
+        "K": 4,
+        "r": 1,
+        "s_X": 2,
+        "s_Z": 1,
+        "m_eff": 1,
+        "e_eff": 2,
+        "f_eff": "1 + x",
+        "g_Cx": "2 + x^2",
+        "g_Cz": "2 + x + 2x^2 + x^3",
+        "g_Dx": "2 + x"
+      },
+      {
+        "q": 3,
+        "n": 8,
+        "K": 4,
+        "r": 1,
+        "s_X": 2,
+        "s_Z": 1,
+        "m_eff": 1,
+        "e_eff": 2,
+        "f_eff": "1 + x",
+        "g_Cx": "2 + x^2",
+        "g_Cz": "1 + x + x^3",
+        "g_Dx": "1"
+      },
+      {
+        "q": 3,
+        "n": 8,
+        "K": 4,
+        "r": 1,
+        "s_X": 2,
+        "s_Z": 1,
+        "m_eff": 1,
+        "e_eff": 2,
+        "f_eff": "1 + x",
+        "g_Cx": "2 + x^2",
+        "g_Cz": "1 + x + x^3",
+        "g_Dx": "2 + x"
+      },
+      {
+        "q": 3,
+        "n": 8,
+        "K": 2,
+        "r": 1,
+        "s_X": 4,
+        "s_Z": 1,
+        "m_eff": 1,
+        "e_eff": 2,
+        "f_eff": "1 + x",
+        "g_Cx": "2 + x^2",
+        "g_Cz": "1 + x + x^2 + 2x^3 + x^5",
+        "g_Dx": "1"
+      }
+    ],
+    "runtime_sec": 2.3278
+  }
+}

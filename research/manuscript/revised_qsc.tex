@@ -147,11 +147,15 @@ Even after full gauge fixing ($r=0$, measuring $Z(C_x^\perp)$), the three-compon
 
 Exhaustive constituent-level enumeration over all $3^{10}=59049$ codewords of $D_x$ ($1.98$\,s, pure Python) yields the exact minimum distances and witness counts:
 \begin{itemize}
-\item $d(D_x)=3$ ($104$ witnesses; e.g., $[2,0,1,1,0,0,0,0,0,0,0,0,0]$), matching the ternary $[13,10,3]$ Hamming code.
-\item $d_X^{\mathrm{dress}}=\min\wt(D_x\setminus C_z^\perp)=3$ ($104$ witnesses); $d_Z^{\mathrm{dress}}=\min\wt(C_z\setminus C_x^\perp)=4$ ($26$ witnesses).
-\item $d_X^{\mathrm{fixed}}=\min\wt(C_x\setminus D_x^\perp)=4$ ($26$ witnesses); $d_Z^{\mathrm{fixed}}=\min\wt(D_x\setminus C_x^\perp)=3$ ($104$ witnesses).
+\item $d(D_x)=3$ ($104$ witnesses; e.g., $[2,0,1,1,0,0,0,0,0,0,0,0,0]$), matching the ternary $[13,10,3]$ Hamming code; every nonzero coset of $D_x/C_x\cong\F_{27}$ has minimum weight $3$ with exactly $4$ weight-$3$ words ($26\cdot 4=104$).
+\item Dressed distances ($C(S)\setminus G$): $d_X^{\mathrm{dress}}=\min\wt(D_x\setminus C_z^\perp)=3$ ($104$ witnesses) and $d_Z^{\mathrm{dress}}=\min\wt(D_x\setminus C_x^\perp)=3$ ($104$ witnesses), both witnessed by $u=[2,0,1,1,0,0,0,0,0,0,0,0,0]$.
+\item Bare distances ($C(G)\setminus S$): $d_X^{\mathrm{bare}}=\min\wt(C_x\setminus S_X)=4$ ($26$ witnesses) and $d_Z^{\mathrm{bare}}=\min\wt(C_z\setminus S_Z)=4$ ($26$ witnesses).
+\item Gauge-fixed distances: fixing the $Z$-gauge gives $(d_X^{\mathrm{fixed}},d_Z^{\mathrm{fixed}})=(4,3)$; fixing the complementary $X$-gauge gives $(3,4)$.
 \end{itemize}
-Finally, a systematic cyclic-code search (WP8, $116$ triples tested) found a candidate gauge-compatible construction over $\F_3$, $n=13$ with $K=9, r=1, m_{\mathrm{eff}}=3, e_{\mathrm{eff}}=13$, and $f_{\mathrm{eff}}=2+x^2+x^3$ (full physical verification and distance enumeration remain open).
+\begin{proposition}[Stabilizer-Budget and Capacity Bound (WP8B)]\label{prop:wp8b}
+For any $\F_q$-linear CSS subsystem code with $n$ symbols, $K>0$ protected symbols, $r$ gauge symbols, and stabilizer ranks $s_X,s_Z$ ($s_X+s_Z=n-K-r$), any $Z$-stabilizer-observable $X$-marker quotient satisfies $m_{\mathrm{eff}}\le s_Z=n-K-r-s_X$, hence $K+r+m_{\mathrm{eff}}\le n$. If $d_Z^{\mathrm{dress}}\ge 2$, then $s_X\ge 1$ and $K+r+m_{\mathrm{eff}}\le n-1$. Moreover, for $e_{\mathrm{eff}}>1$, $e_{\mathrm{eff}}\cdot q^M \le e_{\mathrm{eff}}\cdot O_{\max} \le q^{m_{\mathrm{eff}}}-1 \le q^{n-K-r-s_X}-1$.
+\end{proposition}
+In particular, all four earlier WP8 candidates had $s_X=0$, forcing $d_Z^{\mathrm{dress}}=1$, and had $M_q=\lfloor\log_q O_{\max}\rfloor=0$ (for $\F_3,n=13$: $O_{\max}=(27-1)/13=2$). An expanded search requiring $s_X,s_Z>0$ (WP8C, $41472$ triples tested in $2.33$\,s) found $30288$ triples with $m_{\mathrm{eff}}>0$; full distance validation of those candidates remains open.
 
 \section{Conclusions}
 We strengthened the theory of synchronizable quantum codes over $\F_q[v]/(v^3-v)$ along three verified axes: sharp reciprocal degree bounds ($2\deg f+1\le e$ odd, $2\deg f+2\le e$ even), exact closed-form branch enumeration ($B(q,n)=5^s-3^s$), and orbit-optimal marker capacity via M\"obius inversion ($O_{\max}=1514$, $6$ ternary symbols at $W=12$). For the asymmetric WP7 example, we proved $H_x=D_x$ ($m_{\mathrm{eff}}=0$ unfixed), refuted the $M=9, W=12$ claim via pigeonhole ($13\cdot 3^9>3^9$), separated the three valid operational modes (A, B, C), and completed exact exhaustive minimum-distance enumeration over all $59049$ codewords of $D_x$.
