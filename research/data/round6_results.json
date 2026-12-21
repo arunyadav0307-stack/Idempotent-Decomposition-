@@ -1,0 +1,52 @@
+{
+  "wp6b_complete_transversal": {
+    "size_A": 169,
+    "size_B": 12,
+    "size_U": 181,
+    "joint_full_period_elements_verified": 2172,
+    "all_2172_decoded_uniquely": true,
+    "runtime_sec": 0.0021
+  },
+  "wp6e_offset_distance_m0": {
+    "marker": [
+      0,
+      0,
+      1
+    ],
+    "lower_bound_consecutive_checks": 4,
+    "d_offset_X_m0": 5,
+    "witness_vector": [
+      9,
+      7,
+      5,
+      12,
+      10,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "witness_weight": 5,
+    "syndrome_ell_1_to_5": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  "wp6h_padded_23_check": {
+    "n_core": 12,
+    "a_l": 6,
+    "a_r": 5,
+    "n_pad": 23,
+    "core_X_position_offset_pairs": 144,
+    "ancilla_X_position_offset_pairs": 132,
+    "total_position_offset_pairs": 276,
+    "non_spreading_after_inverse_padding": true
+  },
+  "total_runtime_sec": 0.0022
+}
