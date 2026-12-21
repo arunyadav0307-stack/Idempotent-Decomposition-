@@ -1,0 +1,25 @@
+{
+  "marker": [
+    3,
+    7,
+    1
+  ],
+  "n_core": 12,
+  "a_l": 6,
+  "a_r": 5,
+  "n_pad": 23,
+  "total_executed": 46368,
+  "pure_X": 3312,
+  "pure_Z": 3312,
+  "mixed_XZ": 39744,
+  "core_cases": 24192,
+  "ancilla_cases": 22176,
+  "in_window_cases": 24192,
+  "out_of_window_cases": 22176,
+  "offset_failures": 0,
+  "msg_failures": 0,
+  "logical_failures": 0,
+  "symmetry_covered_across_169_A": 7836192,
+  "symmetry_covered_across_181_U": 8392608,
+  "runtime_sec": 0.5992
+}
