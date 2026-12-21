@@ -51,6 +51,15 @@ Quantum synchronizable codes (QSCs) jointly protect quantum information against 
 
 While the baseline analysis of $R=\F_q[v]/(v^3-v)$ established the necessary and sufficient single-component window $e-1$ and the no-gain theorem $\max\lcm(e_1,e_2,e_3)=n$, four central problems remained open: (i) sharpening the degree bound $\deg f\le e-1$; (ii) replacing the empirical $20724$-branch census by an exact enumeration theory; (iii) determining the optimal marker capacity under the joint cyclic action rather than the restricted family $\mathcal{M}_y$; and (iv) constructing genuine subsystem codes with nontrivial gauge qudits $r>0$. This paper resolves all four problems rigorously and verifies every theorem by exact zero-dependency computation.
 
+\subsection*{Relation to prior work}
+To separate established background from new results, we classify the components of this paper relative to the literature:
+\begin{itemize}
+\item \emph{Established results (Category A):} the Chinese remainder decomposition $R\cong\F_q^3$ for odd $q$; the cyclic dual-containing criterion $gg^*\mid x^n-1$ and self-reciprocal characterization; the degree bound $a_l+a_r<\deg f$~\cite{TansuwannontNemec2026}; and the interleaved ring QSC framework~\cite{LiuLiu2021,DaiLiu2022,LiuHuLiu2024}.
+\item \emph{Direct consequences (Category B):} component dimensions and Euclidean duality of $R$-cyclic codes; the existence criterion $-1\notin\gen{q}\bmod n$ (the dual-containing counterpart of Massey~\cite{Massey1964}); and the standard gauge-fixing distance identities $d_X^{(Z\text{-fix})}=d_X^{\mathrm{bare}}$, $d_Z^{(Z\text{-fix})}=d_Z^{\mathrm{dress}}$ and their $X$-gauge duals.
+\item \emph{Nontrivial extensions and new contributions (Category C):} (i) the sharp reciprocal degree bounds $2\deg f+S_{\mathrm{sr}}(e,q)\le e$ ($2\deg f+1\le e$ odd, $2\deg f+2\le e$ even), strengthening $\deg f\le e-1$; (ii) the closed-form branch count $B(q,n)=5^s-3^s$ and $O(sn^2)$ DP generating function; (iii) the M\"obius-inversion orbit capacity $O_{\max}$ on $V=\prod_i\F_q[x]/(f_i)$ together with the Singleton-optimal affine marker family $\mathcal{A}$ over $\F_{27}^3$ ($6$ ternary symbols at $W=12$, vs.\ $4$ for $\mathcal{M}_y$); (iv) the gauge-invariant marker quotient $V_{\mathrm{eff}}=D_x/(D_x\cap(C_x+C_z^\perp))$ and the stabilizer-budget bound $K+r+m_{\mathrm{eff}}+d_Z^{\mathrm{dress}}\le n+1$; and (v) the exact $\F_{13},n=12$ split-cyclic benchmark with $2002$ nonsingular MDS minor certificates, the complete $181$-orbit transversal $U=A\cup B$, the exact offset-distance spectrum and capacity--distance trade-off $C_{\mathrm{off}}(D)$, and exhaustive $46368$-case single-physical-Pauli recovery.
+\end{itemize}
+Unlike~\cite{Fujiwara2013,FujiwaraTonchevWong2013,XieYangYuan2016,LuoMa2018}, which state order-based sufficiency conditions for frame synchronization without optimizing joint classical message orbits, our orbit-transversal analysis determines the exact maximum full-window message count and pairs it with explicit gauge-compatibility and distance certificates.
+
 \section{Algebraic Preliminaries}
 Throughout, $q$ is an odd prime, $n\ge2$ with $\gcd(n,q)=1$, and $R=\F_q[v]/(v^3-v)$. By the Chinese remainder theorem, $R\cong\F_q^3$ with orthogonal primitive idempotents $\eta_1=1-v^2$, $\eta_2=\tfrac12(v^2+v)$, $\eta_3=\tfrac12(v^2-v)$. Every cyclic code $C\subseteq R[x]/(x^n-1)$ decomposes as $C=\eta_1 C_1\oplus\eta_2 C_2\oplus\eta_3 C_3$, where $C_i=\gen{g_i}\subseteq\F_q[x]/(x^n-1)$ with $g_i\mid x^n-1$. The Euclidean dual satisfies $C^\perp=\bigoplus_i \eta_i C_i^\perp$, so $C^\perp\subseteq C$ iff $C_i^\perp\subseteq C_i$ for each $i$, equivalently $g_i g_i^*\mid x^n-1$, where $a^*(x)=x^{\deg a}a(1/x)$.
 
@@ -165,6 +174,50 @@ K+r+m_{\mathrm{eff}}+d_Z^{\mathrm{dress}}\le n+1, \qquad e_{\mathrm{eff}}\cdot q
 \]
 \end{proposition}
 In particular, all four earlier WP8 candidates had $s_X=0$, forcing $d_Z^{\mathrm{dress}}=1$, and had $M_q=\lfloor\log_q O_{\max}\rfloor=0$ (for $\F_3,n=13$: $O_{\max}=(27-1)/13=2$). In contrast, a split-cyclic benchmark over $\F_{13}$, $n=12$ ($\beta=2$, $G_X=\mathrm{span}\{v_0,v_1,v_2\}$, $G_Z=\mathrm{span}\{v_0,\dots,v_5\}$, $C_x=G_Z^\perp$, $C_z=D_x=G_X^\perp$) achieves $s_X=2, s_Z=5, r=1>0, K=4>0, m_{\mathrm{eff}}=3>0$, effective periods $[3,4,12]$, $e_{\mathrm{eff}}=12$, full-period count $2172$, $O_{\max}=181$, and $M_{13}=2$ ($13^2=169\le 181<13^3$). Exact low-weight screening over $\F_{13}^{12}$ finds no weight-$1$ or weight-$2$ dressed logical $X$ or $Z$ operators, confirming $d_X^{\mathrm{dress}}\ge 3$ and $d_Z^{\mathrm{dress}}\ge 3$ (full physical stream recovery remains conditional).
+
+\section{Exact $\F_{13}$, $n=12$ Split-Cyclic Benchmark}
+Let $q=13$, $n=12$, and $\beta=2\in\F_{13}^*$ ($\ord(\beta)=12$). With Fourier modes $v_j=(1,\beta^j,\dots,\beta^{11j})$ ($j\in\Z_{12}$) satisfying $\langle v_i,v_j\rangle=12$ if $i+j\equiv 0\pmod{12}$ and $0$ otherwise, define
+\[
+G_X=\mathrm{span}\{v_0,v_1,v_2\},\qquad G_Z=\mathrm{span}\{v_0,\dots,v_5\},\qquad C_x=G_Z^\perp,\qquad C_z=D_x=G_X^\perp.
+\]
+Then $S_X=\mathrm{span}\{v_1,v_2\}$ ($s_X=2$), $S_Z=\mathrm{span}\{v_1,\dots,v_5\}$ ($s_Z=5$), the gauge commutation matrix has rank $1$ ($r=1$), the protected dimension is $K=4$, and the effective gauge-invariant marker quotient is $V_{\mathrm{eff}}=\F_{13}^3$ ($m_{\mathrm{eff}}=3$) via $\Phi(x)=(\ell_3(x),\ell_4(x),\ell_5(x))$, where $\ell_j(x)=\sum_{t\in\F_{13}^*} t^j x_t$.
+
+\subsection{MDS Certificates and Bare/Dressed/Gauge-Fixed Distances}
+All $\binom{12}{2}+\binom{12}{5}+\binom{12}{3}+\binom{12}{6}=66+792+220+924=2002$ full-size minors of the parity-check matrices for $S_X,S_Z,G_X,G_Z$ are nonsingular modulo $13$ (certified by \texttt{round5\_f13\_exact.py} and \texttt{test\_round5\_f13.py::test\_mds\_minor\_certificates\_2002}). Exact Vandermonde-kernel witnesses confirm:
+\begin{itemize}
+\item Dressed distances $C(S)\setminus G$: $(d_X^{\mathrm{dress}},d_Z^{\mathrm{dress}})=(6,3)$, MDS multiplicities $A_6=11088$ and $A_3=2640$.
+\item Bare distances $C(G)\setminus S$: $(d_X^{\mathrm{bare}},d_Z^{\mathrm{bare}})=(7,4)$, MDS multiplicities $A_7=9504$ and $A_4=5940$.
+\item Gauge-fixed distances: fixing the $Z$-gauge $(S_X,G_Z)$ gives $(7,3)$; fixing the $X$-gauge $(G_X,S_Z)$ gives $(6,4)$.
+\end{itemize}
+For the hybrid-sector transition distance, the weight-$3$ vector supported at $t=1\mapsto 11$, $t=-1\mapsto 3$, $t=5\mapsto 1$ satisfies $(\ell_1,\dots,\ell_5)(e)=(0,0,3,2,0)$, proving $d_{\mathrm{sector},X}=d_{\mathrm{joint},X}=3$ (verified by \texttt{test\_round5\_f13.py::test\_hybrid\_sector\_witness\_live}).
+
+\subsection{Complete $181$-Orbit Transversal}
+Under the cyclic right-shift action $T(a,b,c)=(\beta^3 a,\beta^4 b,\beta^5 c)$ (component orders $4,3,12$, effective order $e_{\mathrm{eff}}=12$), the exact period histogram over all $13^3=2197$ elements is $\{1:1,\;3:12,\;4:12,\;12:2172\}$, giving $O_{\max}=2172/12=181$ full-period orbits and complete payload $M_{13}=\lfloor\log_{13} 181\rfloor=2$. The affine family $A=\{(a,b,1):a,b\in\F_{13}\}$ ($|A|=169$) together with the CRT completion
+\[
+B=\{(\beta^i,\beta^j,0):0\le i<3,\;0\le j<4\}\qquad(|B|=12)
+\]
+forms a complete $181$-orbit transversal $U=A\cup B$. A unified affine+CRT decoder uniquely recovers all $2172$ full-period elements in $0.0021$\,s (certified by \texttt{round6\_complete.py} and \texttt{test\_round6.py::test\_wp6b\_complete\_181\_transversal\_live}).
+
+\subsection{Exact Offset-Distance Spectrum and Capacity--Distance Trade-Off}
+Let $d_{\mathrm{off}}(m)=\min_{1\le j<12} w_{\mathrm{tr}}(T^j m-m)$, where $w_{\mathrm{tr}}(u,v,w)$ is the minimum Hamming weight of $e\in\F_{13}^{12}$ with $(\ell_1,\ell_2,\ell_3,\ell_4,\ell_5)(e)=(0,0,u,v,w)$. Exhaustive evaluation of all $181\times 11=1991$ relative marker--offset pairs yields (certified by \texttt{round7\_distance\_spectrum.py} and \texttt{test\_round7.py::test\_histograms\_and\_1991\_pairs}):
+\[
+\mathrm{hist}(A)=\{3:156,\;4:12,\;5:1\},\qquad \mathrm{hist}(B)=\{3:12\},\qquad \mathrm{hist}(U)=\{3:168,\;4:12,\;5:1\}.
+\]
+Specifically, $d_{\mathrm{off}}(a,b,1)=3$ for $a\neq 0$, $d_{\mathrm{off}}(0,b,1)=4$ for $b\neq 0$, and $d_{\mathrm{off}}(0,0,1)=5$ (weight-$5$ Vandermonde witness with syndrome $[0,0,0,0,1]$). The resulting exact capacity--distance trade-off $C_{\mathrm{off}}(D)$ is:
+\[
+C_{\mathrm{off}}(D)=\begin{cases}
+181 & 1\le D\le 3,\\
+13  & D=4 \quad (\text{attained by } A_4=\{(0,b,1)\},\; d_{\mathrm{joint}}=4),\\
+1   & D=5 \quad (\text{attained by } m_0=(0,0,1)),\\
+0   & D\ge 6.
+\end{cases}
+\]
+
+\subsection{Complete Padded Single-Physical-Pauli Recovery}
+With coherent padding $a_l=6$, $a_r=5$ ($W=11$, padded length $N_{\mathrm{pad}}=23$), the two-stage decoder first extracts the auxiliary syndrome $(\ell_1,\ell_2)$ to identify and subtract any single-coordinate $X$ error inside the observation window, then decodes the offset $j\in[-5,6]$ and affine message $(a,b)$ from $(\ell_3,\ell_4,\ell_5)$. Across all $12\times 23\times 168=46368$ fixed-marker single-physical-Pauli cases ($3312$ pure $X$, $3312$ pure $Z$, $39744$ mixed $XZ$), every case succeeds with $0$ offset failures, $0$ message failures, and $0$ protected logical failures under ideal-gate final subsystem recovery (certified by \texttt{round7\_full\_pauli\_recovery.py} and \texttt{test\_round7.py::test\_all\_46368\_pauli\_cases\_zero\_failures}). By marker-translation symmetry, this covers $7836192$ cases across $A$ and $8392608$ across $U$.
+
+\section{Limitations}
+Three limitations remain explicitly scoped: (i) the physical padded-stream recovery results assume coherent access to all $N_{\mathrm{pad}}$ registers, a common global displacement across component tracks, and ideal syndrome-extraction/recovery gates (unconditional fault-tolerant multi-error recovery is not claimed); (ii) the asymmetric $\F_3,n=13$ construction cannot simultaneously achieve $M>0$ and $r>0$ through $D_x/C_x$ because $H_x=D_x$ (the earlier $[[39,12:9,9]]_3$ label is withdrawn); and (iii) live external DOI resolution for all bibliography entries is pending outside this offline sandbox.
 
 \section{Conclusions}
 We strengthened the theory of synchronizable quantum codes over $\F_q[v]/(v^3-v)$ along three verified axes: sharp reciprocal degree bounds ($2\deg f+1\le e$ odd, $2\deg f+2\le e$ even), exact closed-form branch enumeration ($B(q,n)=5^s-3^s$), and orbit-optimal marker capacity via M\"obius inversion ($O_{\max}=1514$, $6$ ternary symbols at $W=12$). For the asymmetric WP7 example, we proved $H_x=D_x$ ($m_{\mathrm{eff}}=0$ unfixed), refuted the $M=9, W=12$ claim via pigeonhole ($13\cdot 3^9>3^9$), separated the three valid operational modes (A, B, C), and completed exact exhaustive minimum-distance enumeration over all $59049$ codewords of $D_x$.

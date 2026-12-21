@@ -54,7 +54,9 @@ class TestRound6(unittest.TestCase):
             self.assertIn("revised_qsc.tex", names)
             self.assertIn("references.bib", names)
             src_tex = Path("research/manuscript/revised_qsc.tex").read_bytes()
+            src_bib = Path("research/manuscript/references.bib").read_bytes()
             self.assertEqual(zf.read("revised_qsc.tex"), src_tex)
+            self.assertEqual(zf.read("references.bib"), src_bib)
 
     def test_round6_json_matches_live(self):
         with open("research/data/round6_results.json") as fp:

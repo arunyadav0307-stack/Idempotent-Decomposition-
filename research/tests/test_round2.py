@@ -34,12 +34,15 @@ class TestRound2CrossConsistency(unittest.TestCase):
         self.assertLess(o_max, 3 ** 7)
 
     def test_wp7b_and_wp7c_live_recomputation(self):
-        """Recompute (not just read JSON!) exact distances and m_eff=0."""
+        """Recompute exact distances and m_eff=0 live and verify against stored JSON."""
+        live = wp7c_exhaustive_distances()
         with open("research/data/round2_results.json") as fp:
             saved = json.load(fp)["wp7c_distances"]
-        self.assertEqual(saved["m_eff_unfixed"], 0)
-        self.assertEqual(saved["codewords_enumerated_Dx"], 59049)
-        d = saved["distances"]
+        self.assertEqual(live["m_eff_unfixed"], 0)
+        self.assertEqual(live["codewords_enumerated_Dx"], 59049)
+        self.assertEqual(live["m_eff_unfixed"], saved["m_eff_unfixed"])
+        self.assertEqual(live["codewords_enumerated_Dx"], saved["codewords_enumerated_Dx"])
+        d = live["distances"]
         self.assertEqual(d["d_Dx_min"]["min_wt"], 3)
         self.assertEqual(d["d_Dx_min"]["count"], 104)
         self.assertEqual(d["d_Cx_min"]["min_wt"], 4)
@@ -48,6 +51,9 @@ class TestRound2CrossConsistency(unittest.TestCase):
         self.assertEqual(d["d_Z_dress_Cz_minus_Cx_perp"]["min_wt"], 4)
         self.assertEqual(d["d_X_fixed_Cx_minus_Dx_perp"]["min_wt"], 4)
         self.assertEqual(d["d_Z_fixed_Dx_minus_Cx_perp"]["min_wt"], 3)
+        for key in d:
+            self.assertEqual(d[key]["min_wt"], saved["distances"][key]["min_wt"])
+            self.assertEqual(d[key]["count"], saved["distances"][key]["count"])
 
     def test_wp5b_exact_within_3sigma(self):
         """Check empirical rate is within 3 standard errors of exact binomial probability."""
